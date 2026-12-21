@@ -53,3 +53,22 @@ insert into agents (name, tier, hired_at) values
   ('David Kim',      2, '2023-02-06'),
   ('Aisha Khan',     2, '2023-07-24'),
   ('Ryan Murphy',    2, '2024-01-15');
+insert into customers (name, email, plan, created_at)
+select
+
+  now() - (random() * interval '730 days')
+from (
+  select
+    n,
+    (array['Emily','James','Olivia','Michael','Sophie','Daniel','Grace','Liam',
+           'Chloe','Noah','Ava','Ethan','Mia','Lucas','Zoe','Henry'])
+      [1 + floor(random() * 16)::int] as first_name,
+    (array['Carter','Wilson','Bennett','Brooks','Turner','Harris','Mitchell',
+           'Cooper','Reed','Foster','Hughes','Morgan','Bailey','Hayes','Price','Ward'])
+      [1 + floor(random() * 16)::int] as last_name,
+    (array['free','free','free','basic','basic','pro','enterprise'])
+      [1 + floor(random() * 7)::int] as plan
+  from generate_series(1, 200) as n
+) as t;
+
+
