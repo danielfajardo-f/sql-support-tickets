@@ -43,7 +43,7 @@ create table ticket_comments (
 );
 
 insert into agents (name, tier, hired_at) values
-  ('Rachel Adams',   1, '2024-03-04'),
+  ('Rachel Adams',   1, '2024-03-04'),  
   ('Tom Nguyen',     1, '2024-06-17'),
   ('Priya Patel',    1, '2024-09-02'),
   ('Carlos Rivera',  1, '2025-01-13'),
@@ -53,6 +53,7 @@ insert into agents (name, tier, hired_at) values
   ('David Kim',      2, '2023-02-06'),
   ('Aisha Khan',     2, '2023-07-24'),
   ('Ryan Murphy',    2, '2024-01-15');
+  ('John Grayson',   1, '2024-03-04'),
 insert into customers (name, email, plan, created_at)
 select
 
@@ -70,5 +71,7 @@ from (
       [1 + floor(random() * 7)::int] as plan
   from generate_series(1, 200) as n
 ) as t;
+
+
 
 
