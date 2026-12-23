@@ -54,6 +54,7 @@ insert into agents (name, tier, hired_at) values
   ('Aisha Khan',     2, '2023-07-24'),
   ('Ryan Murphy',    2, '2024-01-15');
   ('John Grayson',   1, '2024-03-04'),
+   ('Kepin the day',   1, '2024-03-04'),
 insert into customers (name, email, plan, created_at)
 select
 
